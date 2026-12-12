@@ -1,3 +1,5 @@
+from ast import Import
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -16,7 +18,7 @@ def get_data(stock_symbol, start_date, end_date):
     return stock_data, mean_return, covmatrix
 
 #list of stokks to be used in the simulation 
-stock_list = ['CBA'] #, 'BHP', 'TLS','NAD','WBC', 'STO'
+stock_list = input("Enter the stock symbols ( 'CBA','BHP', 'TLS','NAD','WBC', 'STO') separated by commas: ").split(',')  #['TLS'] #, 'CBA','BHP', 'TLS','NAD','WBC', 'STO'
 stocks = [stock + '.AX' for stock in stock_list]
 
 # Set the start and end dates for the data
@@ -54,5 +56,5 @@ plt.plot(portfolio_sims)
 plt.title(f'Monte Carlo Simulation of Portfolio Value Over Time of {stocks[0]}')
 plt.xlabel('Days')
 plt.ylabel('Portfolio Value ($)')
-plt.savefig(f'monte_carlo_simulation_{stocks[0]}.jpg', dpi=300, bbox_inches='tight')
+#plt.savefig(f'monte_carlo_simulation_{stocks[0]}.jpg', dpi=300, bbox_inches='tight')
 plt.show()
