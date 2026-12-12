@@ -42,7 +42,7 @@ time_horizon =  365 # days time frem
 mean_model = np.full(shape=(time_horizon, len(weights)), fill_value=mean_return)
 mean_model = mean_model.T
 portfolio_sims = np.full(shape=(time_horizon, monte_carlo_simulations), fill_value=0.0)
-initial_portfolio_value = 100
+initial_portfolio_value = 1000
 
 for a in range(0, monte_carlo_simulations):
     z = np.random.normal(size=(time_horizon, len(weights)))
